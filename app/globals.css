@@ -458,6 +458,19 @@ svg {
   color: var(--muted);
   font-size: 14px;
 }
+.portfolio-credentials {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+.portfolio-credentials h2 {
+  margin: 0 0 8px;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.portfolio-credentials p {
+  margin: 0;
+  color: var(--muted);
+}
 .site-footer {
   display: flex;
   align-items: flex-end;

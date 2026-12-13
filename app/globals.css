@@ -746,6 +746,15 @@ svg {
 .stack-groups article:first-child {
   padding-top: 0;
 }
+.timeline summary {
+  cursor: pointer;
+  font-size: 1.125rem;
+  font-weight: 550;
+}
+.timeline details p,
+.timeline .text-link {
+  margin-top: 12px;
+}
 .timeline time {
   font-size: 13px;
   color: var(--muted);

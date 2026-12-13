@@ -41,7 +41,7 @@ const projects = [
       'Blur',
     ],
     result:
-      '팀 App Store 출시 · 고려대학교 체인지메이커스 포럼 최우수상(2024.11) · 개발팀 언론 인터뷰',
+      '팀 App Store 출시 · 제2회 고려대 체인지메이커스 포럼 최우수상(2024.11.21) · 개발팀 언론 인터뷰',
     scope:
       '핵심 필터 구현은 개인 담당, 앱 출시·수상은 팀 성과입니다. Feathering·Blur는 시각 품질 조정이며, 공격 모델별 방어 성능 수치를 뜻하지 않습니다.',
     href: 'https://www.news1.kr/society/incident-accident/5546773',
@@ -49,41 +49,6 @@ const projects = [
   },
   {
     id: 'P02',
-    anchor: 'particle-cnn',
-    title: '입자 궤적 이미지 분류',
-    label: '인공지능물리학 · 실험 데이터 · CNN',
-    summary:
-      '자기장이 걸린 안개상자에서 입자의 궤적을 직접 촬영하고, 이미지로 입자의 종류를 분류한 수업 프로젝트입니다. 관측 사진을 학습 데이터로 가공하고 CNN을 파인튜닝하는 과정을 수행했습니다.',
-    role: '안개상자 궤적 촬영·궤적 중심 이미지 추출·데이터셋 구성 및 분할·CNN 파인튜닝',
-    architecture: [
-      '안개상자 실험 · 촬영',
-      '궤적 중심 정사각형 crop',
-      '이미지 데이터셋 구성',
-      '데이터 분할',
-      'CNN 파인튜닝 · 분류',
-    ],
-    decisions: [
-      [
-        '관측에서 시작한 데이터셋',
-        '완성된 공개 이미지 데이터 대신, 안개상자에서 관측한 알파·베타 입자의 궤적을 직접 촬영했습니다. 물리 실험에서 얻은 관측 대상을 이미지 분류 문제의 입력으로 만들었습니다.',
-      ],
-      [
-        '궤적 중심으로 입력 구성',
-        '촬영 사진에서 궤적을 중심으로 일정한 크기의 정사각형 이미지를 잘라 데이터셋을 구성했습니다. 사진을 수집하는 단계와 모델에 넣을 이미지로 가공하는 단계를 연결했습니다.',
-      ],
-      [
-        '데이터 분할 후 CNN 파인튜닝',
-        '구성한 데이터를 분할하고 CNN을 파인튜닝해 입자 종류를 분류했습니다. 새로운 모델 구조를 제안하기보다 직접 만든 실험 데이터를 기존 모델의 학습에 활용한 경험입니다.',
-      ],
-    ],
-    stack: ['Python', 'TensorFlow', 'CNN', '이미지 전처리', 'Fine-tuning'],
-    result:
-      '직접 촬영한 궤적 사진을 이미지 데이터셋으로 구성하고, 전처리·분할·CNN 파인튜닝까지 수행',
-    scope:
-      '수행 과정은 당시 경험을 정리한 기록에 근거합니다. 원본 코드·평가 로그를 재확인하지 못해 모델명과 정량 성능은 제시하지 않습니다.',
-  },
-  {
-    id: 'P03',
     anchor: 'qdd',
     title: 'Quote Distortion Detection',
     label: '2025.08–12 · NLP · 3인 팀',
@@ -122,6 +87,187 @@ const projects = [
       'F1은 공개 README의 학습 3,717건·검증 929건을 사용한 팀 평가입니다. 원문 기준 분할 수정은 직접 수행한 경험이며, 위 F1을 그 수정만의 개선 효과로 해석하지 않습니다. 공개 가중치가 없어 평가를 재현하지는 않았습니다.',
     href: 'https://github.com/chaeeunwang/Quote-Distortion-Detection',
   },
+  {
+    id: 'P03',
+    anchor: 'amap',
+    title: 'A.Map',
+    label: '2026.12 · SKALA 최종 팀 프로젝트',
+    summary:
+      '여러 조직이 만든 AI Agent를 업무별로 탐색하고 비교하는 서비스입니다. 검색한 결과가 어떤 조건에서 어떤 기능을 제공하는지 한 화면에서 따라갈 수 있도록 지도와 상세 화면을 연결했습니다.',
+    role: '프론트엔드 · 검색 결과 지도, 대시보드 필터, CSV 등록 검토 화면과 모바일 탐색 구현',
+    architecture: ['검색 조건', '업무 기능', 'Agent 비교', '상세 정보'],
+    decisions: [
+      [
+        '검색 결과를 세 열로 연결',
+        '채팅에서 찾은 Agent를 조건, 기능, Agent 순으로 배치했습니다. 같은 화면으로 이동하는 중복 검색 결과는 하나로 합치고 항목의 종류를 표시했습니다.',
+      ],
+      [
+        '여러 조직을 같은 기준으로 비교',
+        '조직·부서·플랫폼을 여러 개 선택하고, 적용한 조건을 하나씩 해제하거나 전체 초기화할 수 있게 만들었습니다.',
+      ],
+      [
+        '저장 전에 행별로 검토',
+        'CSV로 여러 건을 등록할 때 각 행의 내용을 저장 전에 살펴볼 수 있게 했습니다. 모바일에서는 검토 영역이 가려지지 않도록 하단 버튼을 한 줄에 배치했습니다.',
+      ],
+    ],
+    stack: ['React', 'TypeScript', '데이터 시각화'],
+    result:
+      '검색 결과에서 기능별 Agent를 비교하고, 대시보드에서 선택한 조직의 현황을 확인하는 화면을 구현했습니다.',
+    scope:
+      '팀이 개발한 서비스에서 직접 구현한 화면과 상호작용을 중심으로 소개합니다.',
+  },
+  {
+    id: 'P04',
+    anchor: 'chatbot',
+    title: 'sLLM 챗봇 백엔드',
+    label: '2025.02–05 · Aphrosys 인턴',
+    summary:
+      '공공 서비스용 챗봇의 백엔드 개발을 보조하며, 세션 문맥 구분과 개인정보 마스킹, 불충분한 질문에 대한 응답 처리를 다뤘습니다.',
+    role: '공공사업부 sLLM 백엔드 개발 보조: 질문 분류·라우팅, Redis 문맥 관리, 개인정보 처리',
+    architecture: [
+      'FastAPI · LangChain',
+      '질문 분류',
+      '모델 라우팅',
+      'Redis 세션 문맥',
+      'NER · 정규식',
+      '추가 질문',
+    ],
+    decisions: [
+      [
+        '세션별 문맥 구분',
+        '사용자와 대화 세션의 문맥이 섞이지 않도록 user ID와 session ID를 조합한 Redis 키, TTL·초기화 조건을 다뤘습니다.',
+      ],
+      [
+        '모델과 규칙의 역할 분리',
+        '개인정보 탐지·마스킹에 KoELECTRA NER와 YAML 정규식을 함께 사용해 모델 탐지와 명시적 패턴 처리를 결합했습니다.',
+      ],
+      [
+        '답변 전에 질문 확인',
+        '분류 점수와 질문의 충분성에 따라 모델을 선택하거나 추가 질문을 생성해, 불완전한 입력을 그대로 답변으로 넘기지 않도록 했습니다.',
+      ],
+    ],
+    stack: ['Python', 'FastAPI', 'Redis', 'LangChain', 'KoELECTRA', 'YAML'],
+    result:
+      '질문 분류·모델 라우팅, 세션 문맥 구분, 개인정보 탐지·마스킹 관련 백엔드 개발 보조',
+    scope:
+      '공개 이력과 업무 기록에 근거한 담당 기능입니다. 위 구성은 기능의 묶음이며 실제 호출 순서를 뜻하지 않습니다.',
+  },
+  {
+    id: 'P05',
+    anchor: 'risk-detection',
+    title: '위험 대화 탐지 모델',
+    label: '2024.07–11 · AI보안 교육 프로젝트',
+    summary:
+      '익명 커뮤니티 게시글·댓글의 위험 대화 패턴을 분류한 NLP 프로젝트입니다. 수집 데이터의 개인정보를 마스킹하고 BERT 분류와 임베딩 기반 모델을 비교했습니다.',
+    role: '데이터 수집·개인정보 마스킹·위험 대화 패턴 분류 실험',
+    architecture: [
+      'Selenium · BeautifulSoup',
+      '정규식 마스킹',
+      '데이터 · 라벨',
+      'BERT 분류 · 임베딩',
+      'RandomForest · SVM',
+    ],
+    decisions: [
+      [
+        '수집 데이터의 개인정보 처리',
+        '게시글·댓글을 수집하는 과정에 정규식 마스킹을 적용해 개인정보가 포함된 텍스트를 그대로 학습에 사용하지 않도록 했습니다.',
+      ],
+      [
+        '분류 방식 비교',
+        '문맥 정보를 활용하기 위해 BERT 단일 분류와 BERT 임베딩에 RandomForest·SVM을 결합하는 구조를 실험했습니다.',
+      ],
+      [
+        '탐지 결과의 해석 범위',
+        '모델이 분류하는 대상은 텍스트의 위험 패턴입니다. 이를 실제 범죄 가능성이나 개인에 대한 확정 판단으로 확대하지 않습니다.',
+      ],
+    ],
+    stack: [
+      'Python',
+      'KoBERT',
+      'SVM',
+      'RandomForest',
+      'Selenium',
+      'BeautifulSoup',
+    ],
+    result:
+      '기존 프로젝트 기록 기준 약 1,000건의 데이터로 BERT 단일 분류·임베딩 결합 구조를 비교 실험',
+    scope:
+      '데이터 분할과 모델별 평가 수치를 재확인해야 해, 현재는 데이터 처리와 분류 실험 범위를 소개합니다.',
+  },
+  {
+    id: 'P06',
+    anchor: 'particle-cnn',
+    title: '입자 궤적 이미지 분류',
+    label: '인공지능물리학 · 실험 데이터 · CNN',
+    summary:
+      '자기장이 걸린 안개상자에서 입자의 궤적을 직접 촬영하고, 이미지로 입자의 종류를 분류한 수업 프로젝트입니다. 관측 사진을 학습 데이터로 가공하고 CNN을 파인튜닝하는 과정을 수행했습니다.',
+    role: '안개상자 궤적 촬영·궤적 중심 이미지 추출·데이터셋 구성 및 분할·CNN 파인튜닝',
+    architecture: [
+      '안개상자 실험 · 촬영',
+      '궤적 중심 정사각형 crop',
+      '이미지 데이터셋 구성',
+      '데이터 분할',
+      'CNN 파인튜닝 · 분류',
+    ],
+    decisions: [
+      [
+        '관측에서 시작한 데이터셋',
+        '완성된 공개 이미지 데이터 대신, 안개상자에서 관측한 알파·베타 입자의 궤적을 직접 촬영했습니다. 물리 실험에서 얻은 관측 대상을 이미지 분류 문제의 입력으로 만들었습니다.',
+      ],
+      [
+        '궤적 중심으로 입력 구성',
+        '촬영 사진에서 궤적을 중심으로 일정한 크기의 정사각형 이미지를 잘라 데이터셋을 구성했습니다. 사진을 수집하는 단계와 모델에 넣을 이미지로 가공하는 단계를 연결했습니다.',
+      ],
+      [
+        '데이터 분할 후 CNN 파인튜닝',
+        '구성한 데이터를 분할하고 CNN을 파인튜닝해 입자 종류를 분류했습니다. 새로운 모델 구조를 제안하기보다 직접 만든 실험 데이터를 기존 모델의 학습에 활용한 경험입니다.',
+      ],
+    ],
+    stack: ['Python', 'TensorFlow', 'CNN', '이미지 전처리', 'Fine-tuning'],
+    result:
+      '직접 촬영한 궤적 사진을 이미지 데이터셋으로 구성하고, 전처리·분할·CNN 파인튜닝까지 수행',
+    scope:
+      '수행 과정은 당시 경험을 정리한 기록에 근거합니다. 원본 코드·평가 로그를 재확인하지 못해 모델명과 정량 성능은 제시하지 않습니다.',
+  },
+  {
+    id: 'P07',
+    anchor: 'malware-cnn',
+    title: 'CNN 악성코드 이미지 분류',
+    label: '2024.04–06 · 빅데이터응용보안 · 개인 과제',
+    summary:
+      '악성코드 파일을 이미지로 바꿔 CNN 입력으로 사용하는 실험입니다. PE feature를 탐색한 뒤 바이트의 좌표 분포를 이미지로 표현했고, 학습·검증 성능이 크게 벌어지는 과적합을 확인해 입력 증강과 정규화를 시도했습니다.',
+    role: '데이터 EDA·바이트 이미지 변환 코드·CNN 학습·증강과 정규화 실험·결과 분석',
+    architecture: [
+      'PE feature EDA',
+      '파일을 4바이트씩 읽기',
+      '두 값의 좌표 변환',
+      '256×256 이미지',
+      'CNN 학습 · 검증',
+      '증강 · 정규화 실험',
+    ],
+    decisions: [
+      [
+        'feature 검토에서 이미지 표현으로',
+        'feature 상관관계와 라벨별 분포를 살피고 악성코드 이미지 분류 선행연구를 검토했습니다. 파일을 4바이트씩 읽어 두 값으로 나누고 좌표에 누적한 256×256 이미지를 생성했습니다.',
+      ],
+      [
+        '학습 정확도보다 검증 실패를 확인',
+        '발표 자료의 초기 로그에서는 학습 정확도 0.8079와 검증 정확도 0.1177이 크게 벌어졌습니다. 학습 결과만으로 분류가 잘된다고 판단하지 않고 과적합을 후속 실험의 문제로 잡았습니다.',
+      ],
+      [
+        '개선 시도와 남은 한계를 함께 기록',
+        '입력 증강과 정규화 후 자료에 기록된 검증 정확도는 26.20%였습니다. 충분한 분류 성능을 확보하지 못한 결과와 모델 구조 개선의 필요성을 발표에 남겼습니다.',
+      ],
+    ],
+    stack: ['Python', 'NumPy', 'Pillow', 'CNN', 'EDA', '이미지 전처리'],
+    result:
+      '바이트→이미지 변환·CNN 학습·입력 증강 및 정규화 수행 · 과적합과 낮은 검증 성능을 분석한 발표 자료',
+    scope:
+      '기말 발표 자료의 코드·학습 로그를 근거로 합니다. 모델·데이터를 재실행하지 않았으며, 서로 다른 학습 로그의 차이를 동일 조건의 개선율로 표현하지 않습니다.',
+  },
+] as const;
+
+const practice = [
   {
     id: 'P04',
     anchor: 'hr-leave-assistant',
@@ -166,84 +312,6 @@ const projects = [
     scope:
       '교육용 로컬 데모입니다. 실제 인사·결재 시스템 연동이나 운영 성과는 없으며, 공개본 준비 때 외부 모델·RabbitMQ를 포함한 대화 흐름은 재실행하지 않았습니다.',
     href: 'https://github.com/chaeeunwang/hr-leave-assistant',
-  },
-  {
-    id: 'P05',
-    anchor: 'chatbot',
-    title: 'sLLM 챗봇 백엔드',
-    label: '2025.02–05 · Aphrosys 인턴',
-    summary:
-      '공공 서비스용 챗봇의 백엔드 개발을 보조하며, 세션 문맥 구분과 개인정보 마스킹, 불충분한 질문에 대한 응답 처리를 다뤘습니다.',
-    role: '공공사업부 sLLM 백엔드 개발 보조: 질문 분류·라우팅, Redis 문맥 관리, 개인정보 처리',
-    architecture: [
-      'FastAPI · LangChain',
-      '질문 분류',
-      '모델 라우팅',
-      'Redis 세션 문맥',
-      'NER · 정규식',
-      '추가 질문',
-    ],
-    decisions: [
-      [
-        '세션별 문맥 구분',
-        '사용자와 대화 세션의 문맥이 섞이지 않도록 user ID와 session ID를 조합한 Redis 키, TTL·초기화 조건을 다뤘습니다.',
-      ],
-      [
-        '모델과 규칙의 역할 분리',
-        '개인정보 탐지·마스킹에 KoELECTRA NER와 YAML 정규식을 함께 사용해 모델 탐지와 명시적 패턴 처리를 결합했습니다.',
-      ],
-      [
-        '답변 전에 질문 확인',
-        '분류 점수와 질문의 충분성에 따라 모델을 선택하거나 추가 질문을 생성해, 불완전한 입력을 그대로 답변으로 넘기지 않도록 했습니다.',
-      ],
-    ],
-    stack: ['Python', 'FastAPI', 'Redis', 'LangChain', 'KoELECTRA', 'YAML'],
-    result:
-      '질문 분류·모델 라우팅, 세션 문맥 구분, 개인정보 탐지·마스킹 관련 백엔드 개발 보조',
-    scope:
-      '공개 이력과 업무 기록에 근거한 담당 기능입니다. 위 구성은 기능의 묶음이며 실제 호출 순서를 뜻하지 않습니다.',
-  },
-  {
-    id: 'P06',
-    anchor: 'risk-detection',
-    title: '위험 대화 탐지 모델',
-    label: '2024.07–11 · AI보안 교육 프로젝트',
-    summary:
-      '익명 커뮤니티 게시글·댓글의 위험 대화 패턴을 분류한 NLP 프로젝트입니다. 수집 데이터의 개인정보를 마스킹하고 BERT 분류와 임베딩 기반 모델을 비교했습니다.',
-    role: '데이터 수집·개인정보 마스킹·위험 대화 패턴 분류 실험',
-    architecture: [
-      'Selenium · BeautifulSoup',
-      '정규식 마스킹',
-      '데이터 · 라벨',
-      'BERT 분류 · 임베딩',
-      'RandomForest · SVM',
-    ],
-    decisions: [
-      [
-        '수집 데이터의 개인정보 처리',
-        '게시글·댓글을 수집하는 과정에 정규식 마스킹을 적용해 개인정보가 포함된 텍스트를 그대로 학습에 사용하지 않도록 했습니다.',
-      ],
-      [
-        '분류 방식 비교',
-        '문맥 정보를 활용하기 위해 BERT 단일 분류와 BERT 임베딩에 RandomForest·SVM을 결합하는 구조를 실험했습니다.',
-      ],
-      [
-        '탐지 결과의 해석 범위',
-        '모델이 분류하는 대상은 텍스트의 위험 패턴입니다. 이를 실제 범죄 가능성이나 개인에 대한 확정 판단으로 확대하지 않습니다.',
-      ],
-    ],
-    stack: [
-      'Python',
-      'KoBERT',
-      'SVM',
-      'RandomForest',
-      'Selenium',
-      'BeautifulSoup',
-    ],
-    result:
-      '기존 프로젝트 기록 기준 약 1,000건의 데이터로 BERT 단일 분류·임베딩 결합 구조를 비교 실험',
-    scope:
-      '데이터 분할과 모델별 평가 수치를 재확인해야 해, 현재는 데이터 처리와 분류 실험 범위를 소개합니다.',
   },
   {
     id: 'P07',
@@ -362,42 +430,6 @@ const projects = [
     scope:
       '저장된 평가 JSON·보고서를 대조한 결과입니다. 제공 교육 코드를 확장한 실습이며, 20문항의 Token F1을 일반 성능이나 통계적 우월성으로 확대하지 않습니다. 이번 포트폴리오 편집에서 재학습·추론하지 않았습니다.',
   },
-  {
-    id: 'P10',
-    anchor: 'malware-cnn',
-    title: 'CNN 악성코드 이미지 분류',
-    label: '2024.04–06 · 빅데이터응용보안 · 개인 과제',
-    summary:
-      '악성코드 파일을 이미지로 바꿔 CNN 입력으로 사용하는 실험입니다. PE feature를 탐색한 뒤 바이트의 좌표 분포를 이미지로 표현했고, 학습·검증 성능이 크게 벌어지는 과적합을 확인해 입력 증강과 정규화를 시도했습니다.',
-    role: '데이터 EDA·바이트 이미지 변환 코드·CNN 학습·증강과 정규화 실험·결과 분석',
-    architecture: [
-      'PE feature EDA',
-      '파일을 4바이트씩 읽기',
-      '두 값의 좌표 변환',
-      '256×256 이미지',
-      'CNN 학습 · 검증',
-      '증강 · 정규화 실험',
-    ],
-    decisions: [
-      [
-        'feature 검토에서 이미지 표현으로',
-        'feature 상관관계와 라벨별 분포를 살피고 악성코드 이미지 분류 선행연구를 검토했습니다. 파일을 4바이트씩 읽어 두 값으로 나누고 좌표에 누적한 256×256 이미지를 생성했습니다.',
-      ],
-      [
-        '학습 정확도보다 검증 실패를 확인',
-        '발표 자료의 초기 로그에서는 학습 정확도 0.8079와 검증 정확도 0.1177이 크게 벌어졌습니다. 학습 결과만으로 분류가 잘된다고 판단하지 않고 과적합을 후속 실험의 문제로 잡았습니다.',
-      ],
-      [
-        '개선 시도와 남은 한계를 함께 기록',
-        '입력 증강과 정규화 후 자료에 기록된 검증 정확도는 26.20%였습니다. 충분한 분류 성능을 확보하지 못한 결과와 모델 구조 개선의 필요성을 발표에 남겼습니다.',
-      ],
-    ],
-    stack: ['Python', 'NumPy', 'Pillow', 'CNN', 'EDA', '이미지 전처리'],
-    result:
-      '바이트→이미지 변환·CNN 학습·입력 증강 및 정규화 수행 · 과적합과 낮은 검증 성능을 분석한 발표 자료',
-    scope:
-      '기말 발표 자료의 코드·학습 로그를 근거로 합니다. 모델·데이터를 재실행하지 않았으며, 서로 다른 학습 로그의 차이를 동일 조건의 개선율로 표현하지 않습니다.',
-  },
 ] as const;
 
 export default function DeveloperPortfolio() {
@@ -423,6 +455,15 @@ export default function DeveloperPortfolio() {
               {project.title} <ArrowDown size={15} aria-hidden="true" />
             </a>
           ))}
+          <a href="#tools">
+            개인 프로젝트 <ArrowDown size={15} aria-hidden="true" />
+          </a>
+          <a href="#systems">
+            시스템·데이터 분석 <ArrowDown size={15} aria-hidden="true" />
+          </a>
+          <a href="#practice">
+            SKALA 실습 <ArrowDown size={15} aria-hidden="true" />
+          </a>
         </nav>
       </section>
 
@@ -497,6 +538,124 @@ export default function DeveloperPortfolio() {
             </div>
           </article>
         ))}
+      </section>
+
+      <section className="experience-band" id="tools">
+        <div>
+          <p className="eyebrow">PERSONAL PROJECTS</p>
+          <h2>직접 쓰는 도구</h2>
+        </div>
+        <div className="timeline">
+          <article id="pangyo-menu">
+            <time>2026.10 · Swift · WidgetKit</time>
+            <h3>판교캠 오늘의 메뉴 위젯</h3>
+            <p>
+              매번 식단 사이트를 열지 않아도 되도록 macOS 바탕화면에 중식과
+              석식을 표시했습니다. 날짜를 넘겨도 앱이 열리지 않고, 네트워크가
+              끊기면 마지막 메뉴를 보여 주며 1분 뒤 다시 요청합니다.
+            </p>
+            <a
+              className="text-link"
+              href="https://github.com/chaeeunwang/pangyo-menu-widget"
+            >
+              GitHub <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </article>
+          <article id="pace">
+            <time>2026.07 · PWA · Cloudflare D1</time>
+            <h3>Pace · 학습 일정 대시보드</h3>
+            <p>
+              계획을 지키기 어려운 날에는 핵심 일정 하나를 남기고 나머지를 2주
+              안의 빈 시간으로 옮깁니다. 자동 계획을 다시 만들 때도 직접
+              수정하거나 삭제한 일정은 그대로 유지하도록 했습니다.
+            </p>
+          </article>
+          <article id="free-flow">
+            <time>2026.07 · Python · Z3</time>
+            <h3>Free Flow Solver</h3>
+            <p>
+              스크린샷에서 격자와 같은 색의 점을 찾아 경로를 계산합니다.
+              직사각형 보드도 처리하고, 인식한 격자를 원본 위에 그려 잘못 읽은
+              위치와 풀이 오류를 구분할 수 있게 했습니다.
+            </p>
+            <a
+              className="text-link"
+              href="https://github.com/chaeeunwang/freeflow_solver"
+            >
+              GitHub <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <section className="experience-band" id="systems">
+        <div>
+          <p className="eyebrow">SYSTEMS & DATA</p>
+          <h2>시스템과 데이터 분석</h2>
+        </div>
+        <div className="timeline">
+          <article>
+            <h3>설비 베어링 온도 예측 · AIOps</h3>
+            <p>
+              직전 20개 시점의 운전조건으로 10분 뒤 온도를 예측했습니다. 시간
+              순으로 학습과 평가 구간을 나누고, 정상으로 확인된 운전조건 변화를
+              반영해 재학습했습니다. 동일한 정상 구간 15,034개에서 예측
+              오차(RMSE)는 3.56°C에서 2.86°C로 줄었습니다.
+            </p>
+          </article>
+          <article>
+            <h3>CPU 스케줄링 시뮬레이터 · C</h3>
+            <p>
+              같은 프로세스 집합에 스케줄링 알고리즘 6개를 적용했습니다. 매 실행
+              전 남은 실행 시간과 완료 상태를 초기화하고, 간트 차트와 평균
+              대기·반환 시간으로 차이를 비교했습니다.
+            </p>
+          </article>
+          <article>
+            <h3>RISC-V 멀티사이클 프로세서 · 2인 공동 설계</h3>
+            <p>
+              명령어를 읽고 해석한 뒤 실행 결과를 쓰기까지 단계별로 제어기와
+              데이터 경로를 연결했습니다. 명령 유형에 따라 레지스터와 메모리의
+              쓰기 시점이 어떻게 달라지는지 정리했습니다.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section className="experience-band" id="practice">
+        <div>
+          <p className="eyebrow">COURSEWORK</p>
+          <h2>SKALA 실습과 팀 과제</h2>
+        </div>
+        <div className="timeline">
+          {practice.map((item) => (
+            <article id={item.anchor} key={item.anchor}>
+              <details>
+                <summary>{item.title}</summary>
+                <p>{item.label}</p>
+                <p>{item.summary}</p>
+                <p>
+                  <strong>담당</strong> · {item.role}
+                </p>
+                <p>
+                  <strong>결과</strong> · {item.result}
+                </p>
+                {item.decisions.map(([title, description]) => (
+                  <p key={title}>
+                    <strong>{title}</strong> · {description}
+                  </p>
+                ))}
+                <p>{item.scope}</p>
+                <p>{item.stack.join(' · ')}</p>
+                {'href' in item && (
+                  <a className="text-link" href={item.href}>
+                    GitHub <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                )}
+              </details>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="stack-section" aria-labelledby="stack-title">

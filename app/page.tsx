@@ -43,7 +43,7 @@ export default function Home() {
       <section className="selected-work" id="work" aria-labelledby="work-title">
         <div className="work-heading">
           <h2 id="work-title">
-            Selected work<span> / 01—03</span>
+            Selected work<span> / 01—05</span>
           </h2>
           <p>문제, 선택, 그리고 구현의 기록</p>
         </div>
@@ -68,7 +68,7 @@ export default function Home() {
               </div>
               <div>
                 <strong>최우수상</strong>
-                <span>체인지메이커스 포럼 · 팀 수상</span>
+                <span>제2회 고려대 체인지메이커스 포럼 · 팀 수상</span>
               </div>
             </div>
             <div className="project-links">
@@ -145,7 +145,7 @@ export default function Home() {
             </p>
             <div className="project-recognition">
               <span>F1 Macro 0.8667 · 팀 평가</span>
-              <span>아이디어·구현 대회 팀 수상</span>
+              <span>장려상 2회 · 팀 수상</span>
             </div>
             <div className="project-links">
               <a className="text-link" href="/developer/#qdd">
@@ -190,6 +190,38 @@ export default function Home() {
               개발 사례 보기 <ArrowRight size={16} aria-hidden="true" />
             </a>
           </article>
+          <article>
+            <p className="project-category">04 / AI PRODUCT · 2026</p>
+            <h3>
+              <a href="/developer/#amap">A.Map</a>
+            </h3>
+            <p className="project-description">
+              같은 업무를 돕는 AI Agent를 어떻게 찾고 비교할까요? 검색 조건과
+              업무 기능, 해당 Agent를 세 열로 연결한 탐색 지도입니다.
+            </p>
+            <p className="contribution">
+              <span>담당</span>검색 결과 지도 · 대시보드 필터 · 등록 검토 화면
+            </p>
+            <a className="text-link" href="/developer/#amap">
+              개발 사례 보기 <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </article>
+          <article>
+            <p className="project-category">05 / PERSONAL TOOL · 2026</p>
+            <h3>
+              <a href="/developer/#pangyo-menu">판교캠 오늘의 메뉴 위젯</a>
+            </h3>
+            <p className="project-description">
+              매일 확인하는 식단을 macOS 바탕화면으로 옮겼습니다. 앱을 열지
+              않고도 이번 주 중식과 석식을 날짜별로 살펴볼 수 있습니다.
+            </p>
+            <p className="contribution">
+              <span>개인 개발</span>Swift · WidgetKit · 식단 API 연동
+            </p>
+            <a className="text-link" href="/developer/#tools">
+              개인 프로젝트 보기 <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </article>
         </div>
       </section>
 
@@ -203,6 +235,13 @@ export default function Home() {
           </h2>
         </div>
         <div className="perspective-links">
+          <a href="https://chaeeunwang.github.io/resume-nextjs/">
+            <div>
+              <h3>이력서</h3>
+              <p>학력 · 경력 · 교육 · 수상 내역</p>
+            </div>
+            <ArrowUpRight size={24} aria-hidden="true" />
+          </a>
           <a href="/developer/">
             <div>
               <h3>AI & Backend Developer</h3>
@@ -213,7 +252,7 @@ export default function Home() {
           <a href="/pm/">
             <div>
               <h3>Product Manager</h3>
-              <p>DeepShield · QDD의 문제와 선택</p>
+              <p>제품 기획 · 팀 프로젝트 · 커뮤니티 운영</p>
             </div>
             <ArrowRight size={24} aria-hidden="true" />
           </a>

@@ -19,7 +19,7 @@ const cases = [
     ],
     outcomes: [
       ['App Store', '앱 출시 · 팀 결과'],
-      ['최우수상', '체인지메이커스 포럼 · 팀 수상'],
+      ['최우수상', '제2회 고려대 체인지메이커스 포럼 · 팀 수상'],
       ['언론 보도', '뉴스1 개발팀 인터뷰'],
     ],
     evidence:
@@ -46,7 +46,7 @@ const cases = [
     outcomes: [
       ['0.8667', 'F1 Macro · 팀 평가'],
       ['4,646', '전체 데이터 · 팀 구축'],
-      ['2회', '아이디어·구현 대회 · 팀 수상'],
+      ['2회', '장려상 · 팀 수상'],
     ],
     evidence:
       '공개 README 기준. 학습 3,717건·검증 929건으로 나눴으며, 위 수치는 팀의 모델 평가 결과입니다.',
@@ -78,6 +78,9 @@ export default function PmPortfolio() {
               {item.title} <ArrowDown size={15} aria-hidden="true" />
             </a>
           ))}
+          <a href="#planning">
+            서비스 기획과 조직 운영 <ArrowDown size={15} aria-hidden="true" />
+          </a>
         </nav>
       </section>
 
@@ -146,6 +149,52 @@ export default function PmPortfolio() {
         ))}
       </section>
 
+      <section className="experience-band" id="planning">
+        <div>
+          <p className="eyebrow">PRODUCT & COMMUNITY</p>
+          <h2>서비스 기획과 조직 운영</h2>
+        </div>
+        <div className="timeline">
+          <article>
+            <time>2025 · CAMPUS CEO 2.0 · 4인 팀</time>
+            <h3>작은 발자국 · 가상 반려견과 걷는 산책 서비스</h3>
+            <p>
+              첫 산책을 마친 사람이 다음 날에도 걷고 싶어질 이유를 고민했습니다.
+              산책을 기다리는 가상 반려견이 함께 걸은 날에 반응하고 추억을
+              일기로 남기는 방식을 제안했습니다. 팀 발표에서 문제 정의와 지속
+              동기에 관한 가설을 맡았습니다.
+            </p>
+          </article>
+          <article>
+            <time>2024년 2학기 · 산학캡스톤디자인 · 3인 팀</time>
+            <h3>CLASSync · 수업 기록을 복습 자료로</h3>
+            <p>
+              필기와 녹음이 따로 남아 복습할 때마다 자료를 다시 찾는 문제에
+              주목했습니다. 팀은 수업별로 필기와 녹음을 모으고, 녹음을 전사한 뒤
+              요약과 예상 문제를 만드는 흐름을 구현해 발표했습니다.
+            </p>
+          </article>
+          <article>
+            <time>2020.03 · 대표학생단 조직·운영</time>
+            <h3>고려대 × 연세대 COVID-19 모금운동</h3>
+            <p>
+              기부자가 사용처를 확인할 수 있도록 병원과 협의해 사용계획서를
+              받았습니다. 운영 원칙을 정하고 회의와 인터뷰를 맡았습니다.
+              학생들이 모은 약 931만 원은 경북대학교병원과
+              대구가톨릭대학교병원에 절반씩 전달했습니다.
+            </p>
+          </article>
+          <article>
+            <time>2019.12 — 2020.08 · 회장</time>
+            <h3>물리학과 독서토론동아리 지성과 야성</h3>
+            <p>
+              토론 주제를 선정하고 모임을 진행했습니다. 신입생을 모집하고 한
+              해의 토론을 담은 책자를 기획·편집했습니다.
+            </p>
+          </article>
+        </div>
+      </section>
+
       <section className="principles" aria-label="제품 기획 원칙">
         <article>
           <span>01</span>
@@ -179,20 +228,25 @@ export default function PmPortfolio() {
           <article>
             <time>2026.07 — 12</time>
             <h3>SK AX SKALA</h3>
-            <p>AI·백엔드 과정 수료 · HR 업무 챗봇 구현</p>
+            <p>AI·백엔드 과정 수료 · A.Map 검색 결과 지도와 등록 화면 구현</p>
           </article>
           <article>
             <time>2025.08 — 12</time>
             <h3>고려대학교 지능정보 SW 아카데미</h3>
             <p>
-              QDD 서비스 기획·흐름 설계·React 화면 구현 담당 · 팀으로
-              아이디어·구현 대회 수상
+              QDD 서비스 기획·흐름 설계·React 화면 구현 담당 · 팀으로 장려상 2회
+              수상
             </p>
           </article>
           <article>
             <time>2025.02 — 05</time>
             <h3>아프로시스 공공사업부 인턴</h3>
             <p>sLLM 모델 라우팅, Redis 세션 문맥, 개인정보 마스킹 개발 보조</p>
+          </article>
+          <article>
+            <time>2024.07 — 11</time>
+            <h3>한국정보보호산업협회 AI보안 기술개발 교육과정</h3>
+            <p>개인정보반 · 익명 커뮤니티 위험 대화 탐지 모델 개발</p>
           </article>
           <article>
             <time>2019.03 — 2025.08</time>

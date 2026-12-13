@@ -18,13 +18,13 @@ export default function Home() {
           <h1>
             왕채은<span>.</span>
           </h1>
-          <p className="intro-tagline">문제를 이해하고, 기술로 풀어냅니다.</p>
+          <p className="intro-tagline">AI 서비스 개발자</p>
         </div>
         <div className="home-intro-note">
           <p>
-            물리학과 정보보호를 공부하고,
+            뉴스 인용문을 원 발언과 비교하고,
             <br />
-            AI 모델을 실제 서비스로 연결해 왔습니다.
+            AI 에이전트의 공통 기능을 지도에 그렸습니다.
           </p>
           <a className="text-link" href="#work">
             대표 프로젝트 보기 <ArrowDown size={16} aria-hidden="true" />
@@ -45,7 +45,7 @@ export default function Home() {
           <h2 id="work-title">
             Selected work<span> / 01—05</span>
           </h2>
-          <p>문제, 선택, 그리고 구현의 기록</p>
+          <p>개발과 기획을 맡은 다섯 가지 작업</p>
         </div>
 
         <article className="featured-project">

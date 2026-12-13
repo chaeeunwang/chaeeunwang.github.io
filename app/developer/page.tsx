@@ -443,15 +443,11 @@ export default function DeveloperPortfolio() {
 
       <section className="detail-hero" id="main-content">
         <p className="eyebrow">AI · BACKEND DEVELOPER</p>
-        <h1>
-          모델에서 서비스까지,
-          <br />
-          흐름을 구현합니다.
-        </h1>
+        <h1>AI 서비스 개발자 왕채은입니다.</h1>
         <p className="lead">
-          이미지·언어 모델의 입력과 평가를 점검하고, 결과를 사용자 흐름으로
-          연결합니다. RAG에서는 근거와 실패 상태를, 백엔드에서는 권한과 데이터
-          변경을 다룹니다.
+          아프로시스에서 챗봇의 대화 문맥을 관리하는 백엔드를 개발했습니다.
+          A.Map에서는 두 에이전트가 같은 일을 하는지 원문을 대조하는 API를
+          만들고, 공통 기능을 한눈에 볼 수 있는 지도를 구현했습니다.
         </p>
         <nav className="case-navigation" aria-label="구현 사례 바로가기">
           {projects.map((project) => (

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://chaeeunwang.github.io'),
   title: '왕채은 | Developer & PM Portfolio',
   description:
-    '문제를 정의하고 기술로 구현하는 왕채은의 AI 백엔드 개발자·PM 포트폴리오',
+    '왕채은의 AI 서비스 개발과 제품 기획 사례 · A.Map, 뉴스 인용 왜곡 탐지, DeepShield',
   openGraph: {
     title: '왕채은 포트폴리오',
     description: 'AI BACKEND DEVELOPER · PM',

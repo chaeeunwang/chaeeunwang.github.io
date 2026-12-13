@@ -46,7 +46,7 @@ const cases = [
     outcomes: [
       ['0.8667', 'F1 Macro · 팀 평가'],
       ['4,646', '전체 데이터 · 팀 구축'],
-      ['2회', '장려상 · 팀 수상'],
+      ['2회', '아이디어 경진대회 · 프로젝트 경진대회 장려상'],
     ],
     evidence:
       '공개 README 기준. 학습 3,717건·검증 929건으로 나눴으며, 위 수치는 팀의 모델 평가 결과입니다.',
@@ -63,14 +63,11 @@ export default function PmPortfolio() {
 
       <section className="detail-hero" id="main-content">
         <p className="eyebrow">PRODUCT MANAGER</p>
-        <h1>
-          문제를 정의하고,
-          <br />
-          제품의 방향을 설계합니다.
-        </h1>
+        <h1>사진을 올리기 전에 보호할 수 있을까?</h1>
         <p className="lead">
-          사용자 문제를 구조화하고, 데이터와 기술의 제약을 고려해 팀이 실행할 수
-          있는 제품의 방향으로 바꿉니다.
+          DeepShield에서 제가 처음 던진 질문입니다. 사진을 공유하기 전에
+          얼굴에만 필터를 적용하는 방식을 제안하고, 필터 경계가 눈에 띄지 않도록
+          직접 조정했습니다.
         </p>
         <nav className="case-navigation" aria-label="제품 사례 바로가기">
           {cases.map((item) => (
@@ -232,7 +229,7 @@ export default function PmPortfolio() {
           </article>
           <article>
             <time>2025.08 — 12</time>
-            <h3>고려대학교 지능정보 SW 아카데미</h3>
+            <h3>고려대학교 지능정보 SW아카데미</h3>
             <p>
               QDD 서비스 기획·흐름 설계·React 화면 구현 담당 · 팀으로 장려상 2회
               수상

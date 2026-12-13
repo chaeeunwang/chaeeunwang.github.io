@@ -40,17 +40,22 @@ export function PortfolioHeader({
   );
 }
 
-export function PortfolioFooter() {
+export function PortfolioFooter({ showEducation = true }: { showEducation?: boolean }) {
   return (
     <>
       <section
         className="portfolio-credentials"
         aria-labelledby="credentials-title"
       >
-        <h2 id="credentials-title">자격증</h2>
+        <h2 id="credentials-title">
+          {showEducation ? '자격증 · 교육' : '자격증'}
+        </h2>
+        {showEducation && (
+          <p>SK AX SKALA AI·백엔드 과정 · 2026.07 — 2026.12 수료</p>
+        )}
         <p>
           데이터분석 준전문가(ADsP) ·{' '}
-          <time dateTime="2026-10-31">2026.10.31</time> 취득
+          <time dateTime="2026-10-31">2026.10.31</time> 합격
         </p>
       </section>
       <footer className="site-footer" id="contact">

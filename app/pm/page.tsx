@@ -177,9 +177,9 @@ export default function PmPortfolio() {
         </div>
         <div className="timeline">
           <article>
-            <time>2026.07 — 현재</time>
+            <time>2026.07 — 12</time>
             <h3>SK AX SKALA</h3>
-            <p>AI·백엔드 교육 수강 중 · HR 업무 챗봇 구현</p>
+            <p>AI·백엔드 과정 수료 · HR 업무 챗봇 구현</p>
           </article>
           <article>
             <time>2025.08 — 12</time>
@@ -202,7 +202,7 @@ export default function PmPortfolio() {
         </div>
       </section>
 
-      <PortfolioFooter />
+      <PortfolioFooter showEducation={false} />
     </main>
   );
 }

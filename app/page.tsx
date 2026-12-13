@@ -396,10 +396,13 @@ export default function Home() {
           </article>
         </div>
         <div className="timeline">
-          <h2>자격 · 수상 · 활동</h2>
+          <h2>자격 · 어학 · 수상 · 활동</h2>
           <article id="credentials-title">
             <time dateTime="2026-10-31">2026.10.31</time>
-            <h3>데이터분석 준전문가(ADsP) 합격</h3>
+            <h3>데이터분석 준전문가(ADsP) 취득</h3>
+          </article>
+          <article>
+            <h3>영어 · OPIc IM2</h3>
           </article>
           <article>
             <time>2025.10 · 2025.12</time>

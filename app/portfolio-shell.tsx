@@ -52,15 +52,16 @@ export function PortfolioFooter({
         aria-labelledby="credentials-title"
       >
         <h2 id="credentials-title">
-          {showEducation ? '자격증 · 교육' : '자격증'}
+          {showEducation ? '교육 · 자격 · 어학' : '자격 · 어학'}
         </h2>
         {showEducation && (
           <p>SK AX SKALA AI·백엔드 과정 · 2026.07 — 2026.12 수료</p>
         )}
         <p>
           데이터분석 준전문가(ADsP) ·{' '}
-          <time dateTime="2026-10-31">2026.10.31</time> 합격
+          <time dateTime="2026-10-31">2026.10.31</time> 취득
         </p>
+        <p>영어 · OPIc IM2</p>
       </section>
       <PortfolioContact />
     </>

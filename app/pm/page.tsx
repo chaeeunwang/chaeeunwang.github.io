@@ -6,7 +6,7 @@ const cases = [
     id: 'deepshield',
     number: '01',
     title: 'DeepShield',
-    subtitle: '딥페이크 피해를 사후 탐지가 아닌 사전 예방으로 전환',
+    subtitle: '사진을 올리는 사람이 직접 적용하는 딥페이크 예방 필터',
     period: '2024 · 3인 팀',
     role: '문제 정의 · 핵심 필터 설계·구현 · 시각 품질 조정',
     problem:
@@ -18,12 +18,12 @@ const cases = [
       '팀으로 필터를 앱에 연결하고 사용자가 사진을 공유하기 전 적용하는 흐름 제시',
     ],
     outcomes: [
-      ['App Store', '앱 출시 · 팀 결과'],
+      ['10일', '기획·개발 5일과 심사 5일을 거쳐 App Store 출시'],
       ['최우수상', '제2회 고려대 체인지메이커스 포럼 · 팀 수상'],
       ['언론 보도', '뉴스1 개발팀 인터뷰'],
     ],
     evidence:
-      '담당한 품질 조정은 노이즈의 시각적 이질감을 줄이는 작업입니다. 이를 딥페이크 방어 성능의 정량적 개선으로 제시하지 않습니다.',
+      '저는 예방 필터를 제안하고 구현했습니다. 팀원들은 앱 개발과 배포를 맡았습니다.',
     tags: ['Problem Framing', 'MVP', 'Risk & Trade-off', 'AI Safety'],
     href: 'https://www.news1.kr/society/incident-accident/5546773',
     sourceLabel: '개발팀 인터뷰',
@@ -49,7 +49,7 @@ const cases = [
       ['2회', '아이디어 경진대회 · 프로젝트 경진대회 장려상'],
     ],
     evidence:
-      '공개 README 기준. 학습 3,717건·검증 929건으로 나눴으며, 위 수치는 팀의 모델 평가 결과입니다.',
+      '팀은 학습 3,717건과 검증 929건을 사용했습니다. 고려대학교 지능정보 SW아카데미 7기 아이디어 경진대회와 프로젝트 경진대회에서 각각 장려상을 받았습니다.',
     tags: ['Product Strategy', 'User Flow', 'Data Strategy', 'Figma', 'React'],
     href: 'https://github.com/chaeeunwang/Quote-Distortion-Detection',
     sourceLabel: 'GitHub',

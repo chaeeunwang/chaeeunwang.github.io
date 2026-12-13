@@ -41,9 +41,9 @@ const projects = [
       'Blur',
     ],
     result:
-      '팀 App Store 출시 · 제2회 고려대 체인지메이커스 포럼 최우수상(2024.11.21) · 개발팀 언론 인터뷰',
+      '팀 기획·개발 5일, 심사 5일을 거쳐 10일 만에 App Store 출시 · 제2회 고려대 체인지메이커스 포럼 최우수상(2024.11.21) · 개발팀 언론 인터뷰',
     scope:
-      '핵심 필터 구현은 개인 담당, 앱 출시·수상은 팀 성과입니다. Feathering·Blur는 시각 품질 조정이며, 공격 모델별 방어 성능 수치를 뜻하지 않습니다.',
+      '제가 구현한 필터를 앱 개발 담당 팀원들이 연동했습니다. 페더링과 블러는 사진의 시각적 품질을 조정하는 데 사용했습니다.',
     href: 'https://www.news1.kr/society/incident-accident/5546773',
     linkLabel: '개발팀 인터뷰',
   },
@@ -77,14 +77,14 @@ const projects = [
       ],
       [
         '기사 단위 분할에서 원문 기준 분할로',
-        '과적합이 나타나 데이터셋을 다시 열어보니, 같은 연설문에서 나온 여러 기사가 학습·검증 양쪽에 들어가 있었습니다. 원문을 기준으로 기사를 정렬하고 같은 원문을 공유하는 데이터가 섞이지 않도록 분할 방식을 바꿨습니다. 이후 학습이 진행되는 변화를 확인했습니다.',
+        '과적합이 나타나 데이터셋을 다시 열어보니, 같은 연설문에서 나온 여러 기사가 학습·검증 양쪽에 들어가 있었습니다. 원문을 기준으로 기사를 정렬하고 같은 원문을 공유하는 데이터가 섞이지 않도록 분할 방식을 바꿨습니다.',
       ],
     ],
     stack: ['Python', 'SBERT', 'MPNet', 'React', 'JavaScript', 'Git'],
     result:
       '팀 평가 결과 F1 Macro 0.8667 · 전체 데이터 4,646건 · Chrome 확장 프로그램 구현',
     scope:
-      'F1은 공개 README의 학습 3,717건·검증 929건을 사용한 팀 평가입니다. 원문 기준 분할 수정은 직접 수행한 경험이며, 위 F1을 그 수정만의 개선 효과로 해석하지 않습니다. 공개 가중치가 없어 평가를 재현하지는 않았습니다.',
+      'F1은 공개 README의 학습 3,717건·검증 929건을 사용한 팀 평가입니다. 분할 방식 변경에 따른 성능 차이는 별도로 측정하지 않았습니다.',
     href: 'https://github.com/chaeeunwang/Quote-Distortion-Detection',
   },
   {
@@ -154,49 +154,42 @@ const projects = [
     result:
       '질문 분류·모델 라우팅, 세션 문맥 구분, 개인정보 탐지·마스킹 관련 백엔드 개발 보조',
     scope:
-      '공개 이력과 업무 기록에 근거한 담당 기능입니다. 위 구성은 기능의 묶음이며 실제 호출 순서를 뜻하지 않습니다.',
+      '공공사업부 인턴으로 담당한 기능을 정리했습니다. 질문 처리 흐름과 모델 선택 기준은 문서로 작성해 주간 회의에서 공유했습니다.',
   },
   {
     id: 'P05',
     anchor: 'risk-detection',
     title: '위험 대화 탐지 모델',
-    label: '2024.07–11 · AI보안 교육 프로젝트',
+    label: '2024.07–11 · KISIA AI보안 기술개발 교육과정 · 4인 팀',
     summary:
-      '익명 커뮤니티 게시글·댓글의 위험 대화 패턴을 분류한 NLP 프로젝트입니다. 수집 데이터의 개인정보를 마스킹하고 BERT 분류와 임베딩 기반 모델을 비교했습니다.',
+      '익명 커뮤니티의 글과 댓글에서 외부 연락이나 만남을 유도하는 표현을 찾았습니다. 실제 수집 자료와 직접 작성한 시나리오 약 1,000건으로 데이터를 구성했습니다.',
     role: '기획 PM · 데이터 수집 및 분류 실험 참여 · 보고서 작성, 시연 영상 제작과 발표',
     architecture: [
-      'Selenium · BeautifulSoup',
-      '정규식 마스킹',
-      '데이터 · 라벨',
-      'BERT 분류 · 임베딩',
-      'RandomForest · SVM',
+      '게시글과 댓글 수집',
+      '중복 제거와 비식별화',
+      '연락처 표식 확인',
+      'KoBERT 문맥 분류',
+      '오분류 분석',
     ],
     decisions: [
       [
-        '수집 데이터의 개인정보 처리',
-        '게시글·댓글을 수집하는 과정에 정규식 마스킹을 적용해 개인정보가 포함된 텍스트를 그대로 학습에 사용하지 않도록 했습니다.',
+        '연락처의 종류만 남기는 전처리',
+        '연락처를 지우면 외부로 대화를 옮기려는 단서까지 사라집니다. 팀은 전화번호와 메신저 ID의 실제 값을 가리고 종류만 표식으로 남겼습니다.',
       ],
       [
-        '분류 방식 비교',
-        '문맥 정보를 활용하기 위해 BERT 단일 분류와 BERT 임베딩에 RandomForest·SVM을 결합하는 구조를 실험했습니다.',
+        '표식과 문맥을 나눠서 분류',
+        '모델이 만남 제안보다 감정 표현에 반응하는 경우가 있었습니다. 정규식으로 연락처 표식을 먼저 찾고 나머지 문장은 KoBERT로 판단했습니다.',
       ],
       [
-        '탐지 결과의 해석 범위',
-        '모델이 분류하는 대상은 텍스트의 위험 패턴입니다. 이를 실제 범죄 가능성이나 개인에 대한 확정 판단으로 확대하지 않습니다.',
+        '결과 검토와 발표',
+        '감정 표현과 만남 제안을 구분하기 어려웠던 사례를 시연 자료에 담았습니다. 추가 데이터 확보와 Random Forest·SVM을 활용한 분류를 후속 과제로 제안했습니다.',
       ],
     ],
-    stack: [
-      'Python',
-      'KoBERT',
-      'SVM',
-      'RandomForest',
-      'Selenium',
-      'BeautifulSoup',
-    ],
+    stack: ['Python', 'KoBERT', 'Selenium', 'BeautifulSoup'],
     result:
-      '팀에서 실제 수집 자료와 작성한 시나리오 약 1,000건으로 분류 방식을 비교했습니다. 모델이 만남 유도보다 감정 표현에 반응한 사례와 개선 과정을 시연 자료로 정리했습니다.',
+      '별도로 수집하거나 작성한 대화 100건에서 정규식과 KoBERT를 결합한 팀 모델의 분류 정확도 71%',
     scope:
-      '개인정보를 지우면 연락 유도의 단서까지 사라져 팀은 비식별 표식을 규칙으로 먼저 확인하고 나머지 문맥을 모델로 판단했습니다.',
+      '최종 발표에서 평가한 항목은 대화에 만남을 유도하는 표현이 있는지 여부입니다. 감정 표현과 제안이 섞인 일부 대화에서는 오분류가 남았습니다.',
   },
   {
     id: 'P06',
@@ -231,7 +224,7 @@ const projects = [
     result:
       '직접 촬영한 궤적 사진을 이미지 데이터셋으로 구성하고, 전처리·분할·CNN 파인튜닝까지 수행',
     scope:
-      '수행 과정은 당시 경험을 정리한 기록에 근거합니다. 원본 코드·평가 로그를 재확인하지 못해 모델명과 정량 성능은 제시하지 않습니다.',
+      '알파·베타 입자 두 종류의 관측 사진을 사용했습니다. 기존 CNN을 직접 구성한 데이터에 맞게 파인튜닝했습니다.',
   },
   {
     id: 'P07',
@@ -267,7 +260,7 @@ const projects = [
     result:
       '바이트→이미지 변환·CNN 학습·입력 증강 및 정규화 수행 · 과적합과 낮은 검증 성능을 분석한 발표 자료',
     scope:
-      '기말 발표 자료의 코드·학습 로그를 근거로 합니다. 모델·데이터를 재실행하지 않았으며, 서로 다른 학습 로그의 차이를 동일 조건의 개선율로 표현하지 않습니다.',
+      '기말 발표에 기록한 후속 실험의 검증 정확도는 26.20%였습니다. 새로운 파일을 안정적으로 분류하기에는 한계가 있었습니다.',
   },
 ] as const;
 
@@ -314,7 +307,7 @@ const practice = [
     result:
       '공개 README 2026.09.22 기준: 인증·소유권·동시 신청·중복 요청·Outbox 복구 관련 80개 자동 테스트 통과, 실행 JAR 패키징 성공',
     scope:
-      '교육용 로컬 데모입니다. 실제 인사·결재 시스템 연동이나 운영 성과는 없으며, 공개본 준비 때 외부 모델·RabbitMQ를 포함한 대화 흐름은 재실행하지 않았습니다.',
+      '교육용 로컬 데모에서 신청과 취소 처리 로직을 검증했습니다. 실제 인사·결재 시스템과의 연동은 실습 범위에 포함하지 않았습니다.',
     href: 'https://github.com/chaeeunwang/hr-leave-assistant',
   },
   {
@@ -351,7 +344,7 @@ const practice = [
     result:
       '근거 ID 검증·제한 재검색·병렬 합류·오류 중단 구현 · API 없는 상태 전이·도메인 검색 검사 통과 기록',
     scope:
-      '본인 작성 커밋 55413a2의 구현을 기준으로 합니다. KV cache 자체를 최적화한 프로젝트가 아니며, 해당 State를 적용한 전체 외부 API 실행·최종 보고서 재생성은 별도 검증하지 않았습니다.',
+      '제가 작성한 버전(55413a2)에서 외부 API 없이 상태 전이와 분야별 논문 검색을 검증했습니다. 인용한 원문이 결론을 뒷받침하는지는 별도 검토가 필요합니다.',
     href: 'https://github.com/chaeeunwang/kv-cache-agentic-rag/tree/55413a28f36fe0d322a87ecaf11260bbb46d57b7',
     linkLabel: '구현 스냅샷',
   },
@@ -397,7 +390,7 @@ const practice = [
     result:
       '위험 확인부터 정책 조치·구매 검토까지 화면·API 연결 · 본인 재제출·상태 전이·오래된 변경 요청 처리 구현',
     scope:
-      '팀 비공개 저장소의 본인 작성 커밋과 로컬 코드를 기준으로 합니다. 제공 인증 서비스와 다른 팀원의 구현은 담당 범위에 포함하지 않으며, 전체 컨테이너 기동·운영 성과를 뜻하지 않습니다.',
+      '기존 인증 서비스를 이용해 신청자 본인 여부를 확인했습니다. 행 잠금과 수정 시각 검사는 구매 신청 서비스의 데이터 변경에 적용했습니다.',
   },
   {
     id: 'P09',
@@ -432,7 +425,7 @@ const practice = [
     stack: ['Python', 'Qwen2.5', 'PyTorch', 'PEFT · LoRA', 'SFT', 'Apple MPS'],
     result: '독립 질문 20문항과 문항별 회귀 검토를 근거로 v3 승격 보류·v2 유지',
     scope:
-      '저장된 평가 JSON·보고서를 대조한 결과입니다. 제공 교육 코드를 확장한 실습이며, 20문항의 Token F1을 일반 성능이나 통계적 우월성으로 확대하지 않습니다. 이번 포트폴리오 편집에서 재학습·추론하지 않았습니다.',
+      '제공된 학습 코드를 확장한 실습입니다. 버전 선택은 별도 규정 질문 20개에 대한 응답 품질을 기준으로 했습니다.',
   },
 ] as const;
 
@@ -628,7 +621,7 @@ export default function DeveloperPortfolio() {
         <div className="timeline">
           {practice.map((item) => (
             <article id={item.anchor} key={item.anchor}>
-              <details>
+              <details open={item.anchor === 'license-guard'}>
                 <summary>{item.title}</summary>
                 <p>{item.label}</p>
                 <p>{item.summary}</p>
@@ -665,16 +658,16 @@ export default function DeveloperPortfolio() {
           <article>
             <h3>언어·프레임워크</h3>
             <p>
-              Java · Spring Boot · Spring Security · Python · FastAPI · React ·
-              Vue
+              Java · Spring Boot · Spring Security · Python · FastAPI ·
+              TypeScript · React · Vue
             </p>
           </article>
           <article>
             <h3>AI·데이터</h3>
             <p>
-              TensorFlow · CNN · Computer Vision · Spring AI · RAG · LangChain ·
-              LangGraph · Pydantic · Qwen · PEFT/LoRA · PyTorch · KoBERT · SBERT
-              · MPNet · KoELECTRA
+              TensorFlow · Keras · LSTM · CNN · Computer Vision · Spring AI ·
+              RAG · LangChain · LangGraph · Pydantic · Qwen · PEFT/LoRA ·
+              PyTorch · KoBERT · SBERT · MPNet · KoELECTRA
             </p>
           </article>
           <article>

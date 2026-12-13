@@ -40,7 +40,11 @@ export function PortfolioHeader({
   );
 }
 
-export function PortfolioFooter({ showEducation = true }: { showEducation?: boolean }) {
+export function PortfolioFooter({
+  showEducation = true,
+}: {
+  showEducation?: boolean;
+}) {
   return (
     <>
       <section
@@ -58,26 +62,32 @@ export function PortfolioFooter({ showEducation = true }: { showEducation?: bool
           <time dateTime="2026-10-31">2026.10.31</time> 합격
         </p>
       </section>
-      <footer className="site-footer" id="contact">
-        <div className="footer-contact">
-          <p className="eyebrow">CONTACT</p>
-          <h2>함께 만들 이야기가 있다면.</h2>
-          <a className="email-link" href="mailto:imchaen@gmail.com">
-            imchaen@gmail.com <ArrowUpRight size={22} aria-hidden="true" />
-          </a>
-        </div>
-        <div className="footer-links">
-          <a
-            href="https://github.com/chaeeunwang"
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
-          <a href="#top">맨 위로 ↑</a>
-          <p>© 2026 왕채은</p>
-        </div>
-      </footer>
+      <PortfolioContact />
     </>
+  );
+}
+
+export function PortfolioContact() {
+  return (
+    <footer className="site-footer" id="contact">
+      <div className="footer-contact">
+        <p className="eyebrow">CONTACT</p>
+        <h2>함께 만들 이야기가 있다면.</h2>
+        <a className="email-link" href="mailto:imchaen@gmail.com">
+          imchaen@gmail.com <ArrowUpRight size={22} aria-hidden="true" />
+        </a>
+      </div>
+      <div className="footer-links">
+        <a
+          href="https://github.com/chaeeunwang"
+          target="_blank"
+          rel="noreferrer"
+        >
+          GitHub <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+        <a href="#top">맨 위로 ↑</a>
+        <p>© 2026 왕채은</p>
+      </div>
+    </footer>
   );
 }

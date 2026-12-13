@@ -141,7 +141,8 @@ export default function Home() {
               왜곡을 확인하는 Chrome 확장 프로그램입니다.
             </p>
             <p className="contribution">
-              <span>담당</span>서비스 기획 · 처리 흐름 설계 · React 화면
+              <span>담당</span>데이터 검수 · 의미 비교 로직 · API 설계와 React
+              연동
             </p>
             <div className="project-recognition">
               <span>F1 Macro 0.8667 · 팀 평가</span>
@@ -200,26 +201,27 @@ export default function Home() {
               업무 기능, 해당 Agent를 세 열로 연결한 탐색 지도입니다.
             </p>
             <p className="contribution">
-              <span>담당</span>검색 결과 지도 · 대시보드 필터 · 등록 검토 화면
+              <span>담당</span>중복 판정 API 초기 개발 · 검색 결과 지도 ·
+              대시보드
             </p>
             <a className="text-link" href="/developer/#amap">
               개발 사례 보기 <ArrowRight size={16} aria-hidden="true" />
             </a>
           </article>
           <article>
-            <p className="project-category">05 / PERSONAL TOOL · 2026</p>
+            <p className="project-category">05 / AIOPS · 2026</p>
             <h3>
-              <a href="/developer/#pangyo-menu">판교캠 오늘의 메뉴 위젯</a>
+              <a href="/developer/#aiops">설비 베어링 온도 예측</a>
             </h3>
             <p className="project-description">
-              매일 확인하는 식단을 macOS 바탕화면으로 옮겼습니다. 앱을 열지
-              않고도 이번 주 중식과 석식을 날짜별로 살펴볼 수 있습니다.
+              정상 운전 데이터를 다시 학습시킨 뒤 같은 평가 구간 15,034건에서
+              10분 뒤 온도의 예측 오차를 3.56°C에서 2.86°C로 줄였습니다.
             </p>
             <p className="contribution">
-              <span>개인 개발</span>Swift · WidgetKit · 식단 API 연동
+              <span>담당</span>시계열 전처리 · LSTM 모델 비교 · 재학습 검증
             </p>
-            <a className="text-link" href="/developer/#tools">
-              개인 프로젝트 보기 <ArrowRight size={16} aria-hidden="true" />
+            <a className="text-link" href="/developer/#aiops">
+              평가 과정 보기 <ArrowRight size={16} aria-hidden="true" />
             </a>
           </article>
         </div>
